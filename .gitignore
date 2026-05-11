@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+checkpoints/
+wandb/
+runs/
+.DS_Store
+.idea/
+.vscode/
