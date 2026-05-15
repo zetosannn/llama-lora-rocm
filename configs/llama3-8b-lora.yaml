@@ -1,0 +1,24 @@
+model: meta-llama/Meta-Llama-3-8B
+output: ./checkpoints/llama3-8b-alpaca-lora
+
+# data
+dataset: data/alpaca_mini.jsonl
+max_seq_len: 1024
+
+# optimization
+epochs: 1
+batch_size: 4
+grad_accum: 4
+lr: 2.0e-4
+dtype: float16
+gradient_checkpointing: true
+
+# lora
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
